@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SheetRelay for Jira | VerstLabs</title><link rel="stylesheet" href="../site.css"></head>
+<body><header>VerstLabs<nav aria-label="Main"><a href="../index.html">Home</a> <a href="index.html" aria-current="page">SheetRelay</a> <a href="../docs/index.html">Docs</a> <a href="../support/index.html">Support</a> <a href="../privacy/index.html">Privacy</a> <a href="../security/index.html">Security</a> <a href="../terms/index.html">Terms</a></nav></header>
+<main><h1>SheetRelay for Jira</h1>
+<p>Export Jira issues to an Excel workbook or a CSV file from your browser.</p>
+<p>SheetRelay runs inside Jira. You enter a JQL query, choose the fields you need, and start the export. Your browser builds the workbook and saves it to your device.</p>
+<h2>What you get</h2>
+<ul>
+<li>An Excel workbook (.xlsx) with typed dates and numbers.</li>
+<li>Values that start with =, +, - or @ stay text, so they cannot run as formulas.</li>
+<li>CSV as a second format.</li>
+<li>Pause, then Resume in the same tab after a network drop. The export continues from the last completed batch, with no duplicate rows.</li>
+<li>Up to 25,000 issues and 30 columns. A larger query stops with a clear message.</li>
+</ul>
+<h2>Where the data goes</h2>
+<p>The export runs in your browser as the signed-in user. Jira permissions apply to every read. Issue data is never sent to SheetRelay or a third-party server. The only backend call is the licence check, and it carries no issue data.</p>
+<p>No issue data is stored on a VerstLabs server. A checkpoint lives in the memory of the open tab and clears when the tab closes or reloads.</p>
+<h2>Requirements</h2>
+<ul>
+<li>Jira Cloud.</li>
+<li>An active licence or trial, paid through Atlassian.</li>
+<li>Chrome was tested at the 25,000-issue size. Other browsers were not tested.</li>
+</ul></main>
+<footer>SheetRelay for Jira · <a href="../support/index.html">Contact support</a></footer></body></html>
