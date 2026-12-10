@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Export Jira issues to Excel with SheetRelay | VerstLabs</title><link rel="stylesheet" href="../../site.css"></head>
+<body><header>VerstLabs<nav aria-label="Main"><a href="../../index.html">Home</a> <a href="../index.html">SheetRelay</a> <a href="../../docs/index.html" aria-current="page">Docs</a> <a href="../../support/index.html">Support</a> <a href="../../privacy/index.html">Privacy</a> <a href="../../security/index.html">Security</a> <a href="../../terms/index.html">Terms</a></nav></header>
+<main><h1>Export Jira issues to Excel with SheetRelay</h1>
+<p>SheetRelay exports Jira Cloud issue fields to an Excel workbook or a CSV file. The export runs in your browser. Keep the Jira tab open until the file is saved.</p>
+<h2>Before you start</h2>
+<ul>
+<li>You need Jira Cloud and an active SheetRelay licence or trial.</li>
+<li>You need permission to read the issues in your query.</li>
+<li>We ran the scale test in Chrome 158 on macOS. We did not test other Chromium browsers, Edge or Firefox.</li>
+</ul>
+<h2>Export issues</h2>
+<ol>
+<li>Open SheetRelay from the Jira Apps menu.</li>
+<li>Enter a JQL query. Example: <code>project = EXAMPLE ORDER BY key ASC</code>.</li>
+<li>Optional: open Choose export fields and add up to 29 fields after Key. Use one line per field in this form: <code>fieldId | Column header | type</code>.</li>
+<li>Choose the file format: Excel (.xlsx) or CSV.</li>
+<li>Select Start export.</li>
+<li>Keep the tab open. The status line shows the issue count as it grows.</li>
+<li>When the status says the issues are collected, select Save file.</li>
+</ol>
+<p>The workbook uses the default columns Key, Summary, Issue type, Status, Priority, Created (UTC) and Updated (UTC) unless you add fields.</p>
+<h2>Field line format</h2>
+<p>Each line has three parts separated by <code>|</code>: the Jira field ID, the column header and the type. The type is <code>string</code>, <code>number</code>, <code>date</code> or <code>unsupported</code>.</p>
+<p>Example:</p>
+<pre><code>summary | Summary | string
+duedate | Due date | date
+</code></pre>
+<p><code>unsupported</code> writes the raw JSON text and adds a warning. A date type accepts a date or a date-time value. The app writes dates in UTC.</p>
+<h2>Pause and resume</h2>
+<p>Select Pause to stop after the current request returns. Select Resume to continue from the last completed batch.</p>
+<p>A network drop pauses the export. Select Resume after the network returns. Resume works in the same tab. Closing or reloading the tab clears the export, and you must start again.</p>
+<h2>Warnings and the notes sheet</h2>
+<p>The workbook has an Issues sheet and a notes sheet. The notes sheet lists cells that were truncated at 32,767 characters and fields that were written as raw text. For CSV, select Download field warnings to get the same list as a JSON file.</p>
+<h2>Limits</h2>
+<ul>
+<li>The tested limit is 25,000 issues and 30 columns.</li>
+<li>A larger query stops with a message. Narrow the query and start again.</li>
+<li>A checkpoint expires after 24 hours.</li>
+<li>A downloaded file cannot be recalled.</li>
+</ul>
+<h2>CSV</h2>
+<p>CSV keeps the full text of long cells. It cannot hold a second sheet, so the app offers the warnings as a separate JSON download.</p>
+<h2>Troubleshooting</h2>
+<ul>
+<li>"An active Atlassian licence or trial is required": ask your Jira administrator to check the subscription, then retry.</li>
+<li>"This query exceeds the test build limit of 25,000 issues": narrow the query.</li>
+<li>"Jira access was denied": check your Jira permissions before you resume.</li>
+<li>"Some frozen issues are missing or no longer accessible": the issue set changed during the export. Clear the export and start again.</li>
+<li>"Could not create the file": your collected issues are still in the tab. Try Save again, or switch to CSV.</li>
+</ul>
+<h2>Rate-limit headers</h2>
+<p>Select Download rate-limit headers to get a local JSON file of the response headers recorded during the export. The file holds header names and values only. It holds no JQL, issue value, identity or cookie.</p>
+<h2>Support</h2>
+<p>Email <a href="mailto:support@verstlabs.com">support@verstlabs.com</a>. We aim to reply within 2 business days.</p></main>
+<footer>SheetRelay for Jira · <a href="../../support/index.html">Contact support</a></footer></body></html>

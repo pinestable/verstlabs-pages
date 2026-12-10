@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SheetRelay privacy policy | VerstLabs</title><link rel="stylesheet" href="../../site.css"></head>
+<body><header>VerstLabs<nav aria-label="Main"><a href="../../index.html">Home</a> <a href="../index.html">SheetRelay</a> <a href="../../docs/index.html">Docs</a> <a href="../../support/index.html">Support</a> <a href="../../privacy/index.html" aria-current="page">Privacy</a> <a href="../../security/index.html">Security</a> <a href="../../terms/index.html">Terms</a></nav></header>
+<main><h1>SheetRelay privacy policy</h1>
+<p>Last updated: 10 December 2026</p>
+<h2>Who we are</h2>
+<p>SheetRelay is a Jira Cloud app made by VerstLabs and designed for the Atlassian Marketplace. Atlassian hosts the app on Forge.</p>
+<h2>Data SheetRelay reads</h2>
+<p>SheetRelay reads the Jira issues that your JQL query returns, and the issue fields you select for the export. The app reads this data as the signed-in user, with the <code>read:jira-work</code> scope. The app also reads the licence state for your Jira site.</p>
+<h2>Where the data is processed</h2>
+<p>The issue search and the field reads run in your browser, inside Jira. The app uses the Atlassian <code>requestJira</code> bridge as the current user. Your browser builds the workbook. The app sends no issue data to VerstLabs or to a third-party server.</p>
+<p>The only app backend call is the licence check. That call carries no JQL, issue ID, field value or file.</p>
+<h2>Storage and retention</h2>
+<p>An export checkpoint stays in the memory of the open browser tab. The checkpoint expires after 24 hours. Closing or reloading the tab clears it. The app declares the <code>storage:app</code> scope. In the tested build, export data is not written to app storage.</p>
+<p>When you select Save file, the workbook is downloaded to your device. You control that copy. SheetRelay cannot recall a downloaded file.</p>
+<h2>Tracking</h2>
+<p>SheetRelay has no analytics, no telemetry, no advertising and no external content delivery network. The app makes no request to a host outside Atlassian.</p>
+<h2>Personal data</h2>
+<p>SheetRelay does not process personal data outside Atlassian or transfer personal data outside the European Economic Area. VerstLabs does not sell or share personal data as defined by the California Consumer Privacy Act. VerstLabs does not offer a data processing agreement for SheetRelay.</p>
+<h2>Sub-processors</h2>
+<p>None. Atlassian hosts the app under the Atlassian Marketplace terms and the Atlassian privacy policy.</p>
+<h2>Uninstall</h2>
+<p>When you uninstall SheetRelay, Atlassian deletes app data under its retention policy. Downloaded workbooks remain on your device.</p>
+<h2>Changes</h2>
+<p>We will update this page and its date when the data handling changes.</p>
+<h2>Contact</h2>
+<p>Questions about privacy: <a href="mailto:support@verstlabs.com">support@verstlabs.com</a>. We aim to reply within 2 business days.</p></main>
+<footer>SheetRelay for Jira · <a href="../../support/index.html">Contact support</a></footer></body></html>

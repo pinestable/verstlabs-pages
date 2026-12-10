@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SheetRelay security policy | VerstLabs</title><link rel="stylesheet" href="../../site.css"></head>
+<body><header>VerstLabs<nav aria-label="Main"><a href="../../index.html">Home</a> <a href="../index.html">SheetRelay</a> <a href="../../docs/index.html">Docs</a> <a href="../../support/index.html">Support</a> <a href="../../privacy/index.html">Privacy</a> <a href="../../security/index.html" aria-current="page">Security</a> <a href="../../terms/index.html">Terms</a></nav></header>
+<main><h1>SheetRelay security policy</h1>
+<p>Last updated: 10 December 2026</p>
+<p>SheetRelay runs inside Jira Cloud on Atlassian Forge.</p>
+<h2>What the app accesses</h2>
+<ul>
+<li>Jira issue data for the user's JQL query and the selected fields. Access is read-only and runs as the signed-in user.</li>
+<li>The site licence state.</li>
+</ul>
+<p>The app requests two scopes:</p>
+<ul>
+<li>read:jira-work, to read issues and fields for the export.</li>
+<li>storage:app, a declared app storage scope. The tested build keeps export checkpoints in browser tab memory and writes no export data to app storage.</li>
+</ul>
+<h2>Where data is processed</h2>
+<p>Issue search, field reads and workbook creation run in the user's browser inside Jira, through the Atlassian requestJira bridge. Atlassian hosts the app. VerstLabs operates one licence resolver function and no data service.</p>
+<h2>Network requests</h2>
+<p>The app sends no issue data to VerstLabs or to a third-party server. The manifest declares no external permissions, no remotes, no analytics and no external content delivery network.</p>
+<p>The only backend call is the licence check. It reads the site licence state and carries no JQL text, issue ID, field value or file.</p>
+<h2>Storage and retention</h2>
+<ul>
+<li>No VerstLabs system stores issue data.</li>
+<li>An export checkpoint lives in the memory of the open browser tab and expires after 24 hours.</li>
+<li>A tab close or reload clears the checkpoint.</li>
+<li>The workbook downloads to the user's device.</li>
+<li>After uninstall, no app-side end-user data is retained.</li>
+</ul>
+<h2>Logging and telemetry</h2>
+<ul>
+<li>The browser app writes no telemetry and sends no analytics.</li>
+<li>The optional rate-limit log is a local JSON download of HTTP header names and values only. It holds no JQL text, issue value, user identity or cookie.</li>
+<li>No log is sent outside Atlassian.</li>
+</ul>
+<h2>Sub-processors</h2>
+<p>None for app processing. Atlassian hosts the app. VerstLabs names a sub-processor here only when a service processes end-user data.</p>
+<h2>Certifications</h2>
+<p>VerstLabs holds no SOC 2, ISO 27001, HIPAA or FedRAMP certificate for SheetRelay. The app does not inherit Atlassian's certificates.</p>
+<h2>Reporting a vulnerability</h2>
+<p>Email <a href="mailto:support@verstlabs.com">support@verstlabs.com</a> with the subject "Security". Include the app version, the steps to reproduce and the impact you observed.</p>
+<p>VerstLabs aims to acknowledge a report within 2 business days. This is a target, not a service level agreement. There is no paid bug bounty program.</p>
+<h2>Changes to this policy</h2>
+<p>VerstLabs updates this page when the app's data handling changes. The date at the top of the page gives the current version.</p></main>
+<footer>SheetRelay for Jira · <a href="../../support/index.html">Contact support</a></footer></body></html>
