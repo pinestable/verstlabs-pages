@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Jira Cloud CSV export limit: 10,000 work items | VerstLabs</title><meta name="description" content="Jira Cloud exports up to 10,000 work items to a CSV file. Split a larger search into batches, then check the row count and the UTF-8 encoding."><link rel="stylesheet" href="../../../site.css">
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79955feb35424fb2976028b83cd02cd1"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body><header>VerstLabs<nav aria-label="Main"><a href="../../../index.html">Home</a> <a href="../../index.html">SheetRelay</a> <a href="../../../docs/index.html">Docs</a> <a href="../../../support/index.html">Support</a> <a href="../../../privacy/index.html">Privacy</a> <a href="../../../security/index.html">Security</a> <a href="../../../terms/index.html">Terms</a></nav></header>
+<main><h1>Export more than 10,000 work items from Jira Cloud to CSV</h1>
+<p>CSV means comma-separated values. A search in Jira Cloud can return more work items than a single CSV export can hold. To get all of them, split the export into batches and check each CSV file.</p>
+<h2>The limit of a single CSV export</h2>
+<p>In Jira Cloud, you can export up to 10,000 work items to a CSV file. You use the asynchronous Export CSV feature in the Issue Navigator.</p>
+<p>The export runs in the background. When it is complete, Jira shows an in-product notification with a download link. You do not have to stay on the page. A large export can take several minutes. An export with many fields can be slower.</p>
+<h2>Narrow or split a large search result</h2>
+<p>JQL means Jira Query Language. In the advanced search, you use JQL to set criteria that the quick and basic searches cannot set.</p>
+<p>First, change your JQL query so that it includes only the work items that you need. Then the result is more likely to stay within the limit. The export also processes less data.</p>
+<p>If the result still has more than 10,000 work items, split it into batches. Each batch query should return fewer than 10,000 work items. You can split by project, date range, issue type or status. Atlassian calls this Workaround 3.</p>
+<p>The created date is generally the most predictable field for a split. It does not change after Jira creates the work item. Date ranges let you change the size of each batch until each batch is below the limit.</p>
+<p>Make sure that each work item is in only 1 batch. Export each batch with the standard CSV export in the Issue Navigator. Then merge the CSV files into a single file.</p>
+<h2>The other workarounds from Atlassian</h2>
+<p>The Atlassian knowledge base article gives 2 more workarounds for an export above the limit.</p>
+<p>Workaround 1 uses Google Sheets or Microsoft Excel. In the Issue Navigator, filter the work items that you want to export. Then select Apps and select the option that you want.</p>
+<p>Workaround 2 splits the export into batches with URL parameters. You add the pager/start parameter to the export URL. The parameter sets the start index value for each batch. Each batch export has a maximum limit of 1,000 work items. You then merge the CSV files manually.</p>
+<p>Do not mix this method with exports from the Jira user interface. Mixed methods can give duplicate or missing work items. Atlassian deprecated the pager/start workaround as of March 2026. Atlassian tells you to use Workaround 3 instead.</p>
+<h2>Export a CSV file from the Issue Navigator</h2>
+<p>Run your search. Select the More actions menu. Select Export to see the export options. Then select a CSV option.</p>
+<p>Atlassian pages list 3 CSV options for all fields. They are Export CSV - all fields, Export CSV (all fields) and Export Excel CSV (all fields). For the visible fields, the option is Export Excel CSV (current fields). With a filter, you can also select Export Excel CSV (filter fields).</p>
+<p>The all fields option puts all fields in the CSV file. Use it when you need comments. Each comment goes into a different Comment column, in chronological order. This option can make the export much slower. It can also give a large CSV file that is difficult to manage.</p>
+<p>Select Export Excel CSV (current fields) to export only the currently visible fields. To make the export faster, show only the fields that you need.</p>
+<p>Atlassian recommends that you do not upload the CSV file to Google Sheets or Excel. The file may execute macros. These macros might be a security risk. Use the Open in Google Sheets or Open in Microsoft Excel icons above the search results instead.</p>
+<h2>Check the CSV file after the export</h2>
+<p>Before you export, write down the work item count that the Issue Navigator shows. After the export, count the work item rows in the CSV file. Do not count the header row. For a single export within the limit, the 2 numbers must be the same.</p>
+<p>For batches, add the row counts of all CSV files. The total must match the count of your original query. A different total tells you that work items are missing or duplicated.</p>
+<p>Jira exports CSV files in UTF-8 encoding. Older versions of Excel can read the file as ANSI. You can then see strange characters or missing content. A linked Atlassian Data Center article reports garbled text in Excel versions earlier than Version 1610 (Build 7466.2038).</p>
+<p>To fix this in Excel, select Data, then From Text, and select the CSV file. Set File origin to Unicode (UTF-8). Then select Finish. Microsoft also gives this path: Data, then Get Data, From file and Get Data from Text/CSV. Excel opens a UTF-8 CSV file normally when the file has a BOM (Byte Order Mark).</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://support.atlassian.com/jira/kb/export-over-10-000-work-items-in-jira-cloud/">Export over 10,000 work items in Jira Cloud</a></li>
+<li><a href="https://support.atlassian.com/jira-software-cloud/docs/export-search-results/">Export search results</a></li>
+<li><a href="https://support.atlassian.com/jira/kb/how-to-export-issues-from-jira-cloud-in-csv-format/">Export issues from Jira cloud in CSV format</a></li>
+<li><a href="https://support.atlassian.com/jira-software-cloud/docs/use-advanced-search-with-jira-query-language-jql/">Use advanced search with Jira Query Language (JQL)</a></li>
+<li><a href="https://support.atlassian.com/jira/kb/csv-files-exported-from-search-results-are-garbled-when-open-by-excel/">CSV files exported from search results are garbled when open by Excel</a></li>
+<li><a href="https://support.microsoft.com/en-us/excel/opening-csv-utf-8-files-correctly-in-excel">Opening CSV UTF-8 files correctly in Excel</a></li>
+</ul>
+<p><a href="../../index.html">SheetRelay for Jira</a> writes one typed column per selected field for large exports.</p></main>
+<footer>SheetRelay for Jira · <a href="../../../support/index.html">Contact support</a></footer></body></html>
