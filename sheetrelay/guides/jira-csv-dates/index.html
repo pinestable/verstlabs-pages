@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Why dates shift in a Jira Cloud CSV export | VerstLabs</title><meta name="description" content="Jira Cloud CSV exports use the time zone of the person who exports. See how Excel reads CSV dates and how DATEVALUE fixes text dates."><link rel="stylesheet" href="../../../site.css">
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79955feb35424fb2976028b83cd02cd1"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body><header>VerstLabs<nav aria-label="Main"><a href="../../../index.html">Home</a> <a href="../../index.html">SheetRelay</a> <a href="../../../docs/index.html">Docs</a> <a href="../../../support/index.html">Support</a> <a href="../../../privacy/index.html">Privacy</a> <a href="../../../security/index.html">Security</a> <a href="../../../terms/index.html">Terms</a></nav></header>
+<main><h1>Why dates shift in a Jira Cloud CSV export</h1>
+<p>Two people can export the same Jira work item and get different date and time values. This guide shows the cause and the fix in Excel.</p>
+<h2>Which time zone the export uses</h2>
+<p>You export search results with Export Excel CSV (all fields) or Export Excel CSV (current fields). The CSV export uses the time zone in the Atlassian account settings of the person who exports. It does not use the general time zone setting of the Jira site.</p>
+<p>You can view and change your time zone in your Jira profile. Select your avatar. Select Profile. Then select Edit profile.</p>
+<p>The Get current user REST API endpoint returns the time zone from the profile of the current user. If the profile has no time zone, the API returns the default time zone of the site.</p>
+<h2>Date fields and date-time fields</h2>
+<p>Jira has Date Picker and Date Time Picker custom fields. In work item fields, Jira shows date values, such as Date Picker fields, in Coordinated Universal Time (UTC). The due date holds a date only, not a time. For post functions or automation rules with users in multiple time zones, Atlassian suggests a Date Time Picker custom field.</p>
+<p>In work item fields, Jira formats dates and times by your language preference. For example, English (US) shows Jan 22, 2021, 1:00 PM. English (UK) shows the same value as 22 Jan 2021, 13:00.</p>
+<p>JQL search results use your configured time zone. By default, this is the time zone of the Jira server. If you give a JQL date without a time, Jira uses midnight. After you run a JQL search, you can export the results to CSV.</p>
+<h2>How Excel reads dates in a CSV file</h2>
+<p>Atlassian recommends that you do not upload the CSV file to Excel or Google Sheets. The file may execute macros. These macros might be a security risk. To open results in Excel, Atlassian suggests the Open in Microsoft Excel icon above the search results.</p>
+<p>When Excel opens a .csv file, it uses its current default data format settings for each column. For example, the file can use MDY dates. Excel can use YMD as its default format.</p>
+<p>The Import Text Wizard gives you more control over the format of each column. To start the wizard, change the file name extension from .csv to .txt before you open it. You can also select From Text/CSV on the Data tab. Select Transform Data to edit the data in Power Query before you load it. If a column does not convert to the format that you want, you can convert it after the import.</p>
+<h2>Change text dates to dates with DATEVALUE</h2>
+<p>Excel stores dates as serial numbers so that it can use them in calculations. DATEVALUE changes a date stored as text to a serial number that Excel recognizes as a date. After the change, you can filter, sort and format the values as dates.</p>
+<ol>
+<li>Insert a new column next to the column with the text dates.</li>
+<li>In the first data row, type =DATEVALUE(A2). Change A2 to the first cell of the text column.</li>
+<li>Copy the formula down the new column.</li>
+<li>Apply a date format to the new column. Excel then shows the serial numbers as dates.</li>
+</ol>
+<p>For example, =DATEVALUE("8/22/2011") returns 40777. The system date setting of your computer can change the result of DATEVALUE. Compare some converted dates with the values in Jira.</p>
+<p>DATEVALUE ignores time information in the text. In Excel for Windows, the default date system accepts dates from January 1, 1900 to December 31, 9999. Outside this range, DATEVALUE returns the #VALUE! error.</p>
+<h2>Merge exports from different time zones</h2>
+<p>Two exports of the same work item can show different dates and times. The cause is a different time zone in the personal account settings of each user.</p>
+<p>Do these steps before you merge the files:</p>
+<ol>
+<li>Ask each person who exported a file for their time zone. They can find it in their Atlassian account settings, under Account Preference.</li>
+<li>Compare both Account Preference time zones before you combine the files.</li>
+<li>Add a column to each file that records its time zone. The merged file then keeps this information.</li>
+</ol>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://support.atlassian.com/jira/kb/jira-csv-export-discrepancy-in-the-date-and-time-when-exporting-issues-with-csv-export/">Jira CSV export: discrepancy in the date and time when exporting issues with CSV export</a></li>
+<li><a href="https://support.atlassian.com/jira-software-cloud/docs/export-search-results/">Export search results</a></li>
+<li><a href="https://support.atlassian.com/jira-software-cloud/docs/view-and-update-your-profile">View and update your profile</a></li>
+<li><a href="https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-myself/">The Jira Cloud platform REST API: Myself</a></li>
+<li><a href="https://support.atlassian.com/jira-software-cloud/docs/how-do-date-and-time-formats-work-in-the-issue-view/">Date and time formats in different languages</a></li>
+<li><a href="https://support.atlassian.com/jira-software-cloud/docs/jql-fields/">JQL fields</a></li>
+<li><a href="https://support.microsoft.com/en-us/office/import-or-export-text-txt-or-csv-files-5250ac4c-663c-47ce-937b-339e391393ba">Import or export text (.txt or .csv) files</a></li>
+<li><a href="https://support.microsoft.com/en-us/excel/functions/datevalue-function">DATEVALUE function</a></li>
+</ul>
+<p><a href="../../index.html">SheetRelay for Jira</a> writes one typed column per selected field.</p></main>
+<footer>SheetRelay for Jira · <a href="../../../support/index.html">Contact support</a></footer></body></html>
