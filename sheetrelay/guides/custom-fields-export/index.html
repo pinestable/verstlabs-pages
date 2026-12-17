@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Export all Jira custom fields to Excel | VerstLabs</title><meta name="description" content="Why custom fields are missing from a Jira Cloud CSV export, how to add them as columns, find customfield ids, and export over 10,000 work items."><link rel="stylesheet" href="../../../site.css">
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79955feb35424fb2976028b83cd02cd1"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body><header>VerstLabs<nav aria-label="Main"><a href="../../../index.html">Home</a> <a href="../../index.html">SheetRelay</a> <a href="../../../docs/index.html">Docs</a> <a href="../../../support/index.html">Support</a> <a href="../../../privacy/index.html">Privacy</a> <a href="../../../security/index.html">Security</a> <a href="../../../terms/index.html">Terms</a></nav></header>
+<main><h1>Export all Jira custom fields to Excel</h1>
+<p>You can export work items from the issue navigator in Jira Cloud to a CSV file. Sometimes custom fields are missing from that file. The export option that you select controls which fields go into it.</p>
+<h2>Why custom fields are missing from the CSV file</h2>
+<p>The issue navigator shows the work items that match your search. Open the More actions menu. Then select Export. You then see these CSV options:</p>
+<p>Export Excel CSV (all fields) exports all fields. Export Excel CSV (current fields) exports only the fields that are visible in your current view. If you use a filter, you also see Export Excel CSV (filter fields). Atlassian says that the all fields export can take much longer.</p>
+<h2>Add a missing custom field as a column</h2>
+<p>Use this method when you need only some custom fields in the file. You write the search in JQL. JQL (Jira Query Language) lets you write search criteria that the quick and basic searches cannot define.</p>
+<p>Run a JQL query that returns the work items that you need. Switch the results to the list view. Add each missing custom field as a column in the results. Then select Export Excel CSV (current fields).</p>
+<h2>Display names and customfield ids</h2>
+<p>Each custom field has a display name, such as Approvals. Jira also gives each custom field an internal id, such as customfield_10026. API payloads need the id, not the display name. The XML export also uses the id to select custom fields.</p>
+<p>You can use one of these 3 methods to find the id.</p>
+<p>First, sort the search results by the custom field column. Then switch the search to advanced JQL. The id is in the ORDER BY clause. You do not need Jira admin rights for this method.</p>
+<p>Second, if you have the Administer Jira global permission, open the Custom fields page in Jira settings. Select More next to the custom field. Then select View field information. The URL contains the number, for example customFieldId=10026.</p>
+<p>Third, use the Jira REST API. The REST API is the interface that lets programs interact with Jira. Call its Get fields operation. It returns system and custom fields, each with its id and display name. It also applies Atlassian visibility rules. For all other fields, it returns only the fields that you have permission to view. Atlassian describes how to save this JSON response and convert it to Excel. You then get a table of the returned fields and their ids.</p>
+<h2>Exports of more than 10,000 work items</h2>
+<p>In Jira Cloud, one CSV export from the issue navigator can hold up to 10,000 work items. Above this limit, Atlassian gives workarounds.</p>
+<p>One workaround is to split the search with JQL. Make batches of fewer than 10,000 work items each. Export each batch with the normal CSV export. Then merge the CSV files into one file.</p>
+<p>Atlassian notes that the created date is generally the most predictable field to split on. It does not change after you create the work item. Make sure that no work item is in more than one batch.</p>
+<p>The other active workaround uses Google Sheets or Microsoft Excel.</p>
+<h2>Check the CSV file after export</h2>
+<p>First, check the row count. Before you export, note the number of results that your JQL query returns. Count the data rows in the CSV file. Do not count the header row. Both numbers must match. If you split the export into batches, compare the total of all batches with the original count.</p>
+<p>Next, check the dates. Excel can store imported dates as text. A date stored as text is left-aligned in the cell. A date stored as a date is right-aligned. The DATEVALUE function converts most text dates to date serial numbers. Format those cells as dates.</p>
+<p>Last, check long cells. An Excel cell can contain a maximum of 32,767 characters. Find the longest values in long text fields, such as the description. If a value is near this limit, compare the cell with the work item in Jira.</p>
+<p>Atlassian recommends that you do not open an exported CSV file in Excel, because the file may run macros. The <a href="../pre-send-check/index.html">pre-send check guide</a> lists five checks for an exported file.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://support.atlassian.com/jira-software-cloud/docs/export-search-results/">Export search results</a></li>
+<li><a href="https://support.atlassian.com/jira-software-cloud/docs/use-advanced-search-with-jira-query-language-jql/">Use advanced search with Jira Query Language (JQL)</a></li>
+<li><a href="https://confluence.atlassian.com/jirakb/how-to-find-any-custom-field-s-ids-744522503.html">Get custom field IDs for Jira and Jira Service Management</a></li>
+<li><a href="https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro/">The Jira Cloud platform REST API</a></li>
+<li><a href="https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-fields/">Jira Cloud REST API: Issue fields</a></li>
+<li><a href="https://support.atlassian.com/jira/kb/how-to-export-all-custom-field-with-its-id-for-jira/">How to export all custom fields with their ID</a></li>
+<li><a href="https://support.atlassian.com/jira/kb/export-over-10-000-work-items-in-jira-cloud/">Export over 10,000 work items in Jira Cloud</a></li>
+<li><a href="https://support.microsoft.com/en-us/excel/convert-dates-stored-as-text-to-dates">Convert dates stored as text to dates</a></li>
+<li><a href="https://support.microsoft.com/en-us/excel/excel-specifications-and-limits">Excel specifications and limits</a></li>
+</ul>
+<p><a href="../../index.html">SheetRelay for Jira</a> writes one typed column per selected field.</p></main>
+<footer>SheetRelay for Jira · <a href="../../../support/index.html">Contact support</a></footer></body></html>
