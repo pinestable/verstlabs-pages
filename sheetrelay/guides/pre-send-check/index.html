@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Check a Jira export before you send it | VerstLabs</title><meta name="description" content="Five checks for a Jira export before you send it: row count, dates, cells that start with =, +, - or @, the 32,767-character cell limit and UTF-8."><link rel="stylesheet" href="../../../site.css"></head>
+<body><header>VerstLabs<nav aria-label="Main"><a href="../../../index.html">Home</a> <a href="../../index.html">SheetRelay</a> <a href="../../../docs/index.html">Docs</a> <a href="../../../support/index.html">Support</a> <a href="../../../privacy/index.html">Privacy</a> <a href="../../../security/index.html">Security</a> <a href="../../../terms/index.html">Terms</a></nav></header>
+<main><h1>Check a Jira export before you send it</h1>
+<p>Do these five checks before you send a Jira export to a client or a colleague.</p>
+<h2>Row count</h2>
+<p>Jira shows the number of work items that match your JQL query. Write down this number before you export. Then count the data rows in the file. Do not count the header row. The two numbers must match.</p>
+<p>Atlassian limits one CSV export from the issue navigator to 10,000 work items on Jira Cloud. If the file has fewer rows than the JQL count, the query can be at this limit. Split the query, or use the Atlassian method for large exports.</p>
+<h2>Dates as dates</h2>
+<p>A typed date cell sorts and filters as a date. Text that looks like a date does not sort or filter as a date.</p>
+<p>Sort each date column from oldest to newest. If the order is wrong, the column holds text. Change the text to dates before you send the file.</p>
+<h2>Cells that start with =, +, - or @</h2>
+<p>Excel may read a cell that starts with =, +, - or @ as a formula. A summary or a custom field value can start with one of these characters. The reader may then see a formula result instead of the original value.</p>
+<p>Search the file for cells that start with these four characters. Make sure that each match shows the original value from Jira.</p>
+<h2>Cells over 32,767 characters</h2>
+<p>An Excel cell holds a maximum of 32,767 characters (Microsoft, Excel specifications and limits). A long text field, such as a description, can reach this limit.</p>
+<p>Find the longest values in the file. If a value is near the limit, make sure that its end is still in the cell. If the reader needs the full text, send the link to the work item in Jira.</p>
+<h2>Accented and non-Latin characters</h2>
+<p>The CSV export file is UTF-8. UTF-8 holds accented letters, such as é and ü, and non-Latin scripts. Older versions of Microsoft Excel may read the file as ANSI. That turns these characters into wrong symbols (Atlassian, Export issues from Jira Cloud in CSV format).</p>
+<p>Open the file in the same program that the reader uses. Find a name or a summary with accented or non-Latin characters. If the characters are wrong, open the file again and select UTF-8 as the encoding. Tell the reader to do the same.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://support.atlassian.com/jira-software-cloud/docs/export-search-results/">Export search results</a></li>
+<li><a href="https://support.atlassian.com/jira/kb/export-over-10-000-work-items-in-jira-cloud/">Export over 10,000 work items in Jira Cloud</a></li>
+<li><a href="https://support.atlassian.com/jira/kb/how-to-export-issues-from-jira-cloud-in-csv-format/">Export issues from Jira Cloud in CSV format</a></li>
+<li><a href="https://support.atlassian.com/jira/kb/how-to-export-all-custom-field-with-its-id-for-jira/">How to export all custom fields with their ID</a></li>
+<li><a href="https://support.microsoft.com/en-us/office/excel-specifications-and-limits-1672b34d-7043-467e-8e27-269d656771c3">Excel specifications and limits</a></li>
+<li><a href="https://support.microsoft.com/en-us/office/overview-of-formulas-in-excel-ecfdc708-9162-49e8-b993-c311f47ca173">Overview of formulas in Excel</a></li>
+</ul>
+<p><a href="../../index.html">SheetRelay for Jira</a> writes typed date and number columns. It keeps values that start with =, +, - or @ as text.</p></main>
+<footer>SheetRelay for Jira · <a href="../../../support/index.html">Contact support</a></footer></body></html>
