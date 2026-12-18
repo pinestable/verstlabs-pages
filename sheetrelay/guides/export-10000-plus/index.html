@@ -1,42 +1,82 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Export more than 10,000 Jira issues to Excel | VerstLabs</title><meta name="description" content="Jira Cloud exports up to 10,000 work items to one CSV file. Split a larger query by created date, merge the files, then check the merged file."><link rel="stylesheet" href="../../../site.css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Export more than 10,000 Jira issues to Excel | VerstLabs</title><meta name="description" content="Split a large Jira Cloud search by created date into CSV batches under 10,000 work items. Then merge the batches in Excel by copying or with Power Query."><link rel="stylesheet" href="../../../site.css">
 <link rel="canonical" href="https://verstlabs.com/sheetrelay/guides/export-10000-plus/">
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79955feb35424fb2976028b83cd02cd1"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body><header>VerstLabs<nav aria-label="Main"><a href="../../../index.html">Home</a> <a href="../../index.html">SheetRelay</a> <a href="../../../docs/index.html">Docs</a> <a href="../../../support/index.html">Support</a> <a href="../../../privacy/index.html">Privacy</a> <a href="../../../security/index.html">Security</a> <a href="../../../terms/index.html">Terms</a></nav></header>
-<main><h1>Export more than 10,000 Jira issues to Excel</h1>
-<h2>The 10,000 work item limit</h2>
-<p>The Jira Cloud issue navigator writes at most 10,000 work items into one CSV export. A query that returns more work items needs a different method.</p>
-<h2>Split the query and merge the files</h2>
-<p>Atlassian describes this method in its knowledge base. JQL means Jira Query Language. Write the search in JQL.</p>
-<p>Split the query into batches on the created date. Each batch must return fewer than 10,000 work items. The created date does not change after Jira creates the work item.</p>
-<pre><code>project = EXAMPLE AND created &gt;= "2024-01-01" AND created &lt; "2024-07-01"
-project = EXAMPLE AND created &gt;= "2024-07-01" AND created &lt; "2025-01-01"
-</code></pre>
-<p>Use <code>&gt;=</code> for the start date and <code>&lt;</code> for the end date. Then the date ranges do not overlap. Each work item is in only one batch.</p>
-<p>If a batch count is 10,000 or more, make that date range smaller.</p>
-<p>Export each batch with the standard CSV export in the issue navigator. Then merge the files into one file.</p>
-<h2>Check the merged file</h2>
-<p>Do these five checks on the merged file.</p>
+<main><h1>Export more than 10,000 Jira issues to Excel: split and merge</h1>
+<p>CSV means comma-separated values. To get more than 10,000 Jira Cloud work items into Excel, split the search into batches. Export each batch to its own CSV file. Then merge the CSV files on one worksheet of an Excel workbook.</p>
+<p>The steps below use work item, the current Atlassian term for a Jira issue.</p>
+<h2>Why one export stops at 10,000 work items</h2>
+<p>Atlassian supports the Export CSV feature of the Issue Navigator for up to 10,000 work items per export. A larger search result needs one export for each batch.</p>
+<p>Jira builds each CSV file in the background, so you can leave the page. A large batch can take several minutes. When the CSV file is ready, a notification in Jira gives you a download link.</p>
+<h2>Step 1: find and narrow the search query</h2>
+<p>JQL means Jira Query Language. The advanced search in Jira uses JQL to find work items.</p>
+<p>To open the Issue Navigator, select Filters, then View all work items. If Jira shows the basic search, select JQL next to the search icon. Enter your JQL query. Change it so that it returns only the work items that you need. Fewer work items mean fewer batches.</p>
+<p>Write down the total number of results that the Issue Navigator shows. You use this number in step 4.</p>
+<h2>Step 2: split the query into batches</h2>
+<p>Each batch must return fewer than 10,000 work items. Each work item must be in exactly one batch. Otherwise the merged worksheet has duplicate or missing rows.</p>
+<p>Split by the created date if you can. The created date of a work item never changes. This lets you write batches that do not overlap. You can also split by the project field or the issue type field.</p>
+<p>For example, this query returns more than 10,000 work items:</p>
+<pre><code>project = MYPROJECT ORDER BY created DESC</code></pre>
+<p>Split it at 1 January 2026 into two batches:</p>
+<pre><code>project = MYPROJECT AND created &lt; "2026-01-01" ORDER BY created DESC
+project = MYPROJECT AND created &gt;= "2026-01-01" ORDER BY created DESC</code></pre>
+<p>Replace MYPROJECT with your project key. The first batch has the work items created before 1 January 2026. The second batch has the work items created on or after that date. Each work item matches exactly one of the two queries.</p>
+<p>Run each batch query. Check that each batch returns fewer than 10,000 work items. Write down the count of each batch.</p>
+<p>If a batch is still too large, split its date range again. For example, split the first batch at 1 January 2025:</p>
+<pre><code>project = MYPROJECT AND created &lt; "2025-01-01" ORDER BY created DESC
+project = MYPROJECT AND created &gt;= "2025-01-01" AND created &lt; "2026-01-01" ORDER BY created DESC</code></pre>
+<p>The second query has a start date and an end date, joined with AND. It returns the work items created in 2025.</p>
+<p>The newest batch has no end date. Work items that people create during your exports go into that batch. Then the sum in step 4 does not match. To prevent this, add an end date to the newest batch and to the step 1 query. Use today's date, so that work items created today stay out of every batch. Then write down the step 1 total again.</p>
+<h2>Step 3: export each batch as a CSV file</h2>
+<p>Run the first batch query in the Issue Navigator. Select More actions (the three dots), then Export, then a CSV option.</p>
+<p>Export Excel CSV (current fields) includes only the fields that are visible in the search result. Export Excel CSV (all fields) includes every field. The all fields option can make the export much slower.</p>
+<p>Use the same CSV option and the same visible fields for every batch. The CSV files then start with the same base columns. With the all fields option, Jira puts each comment in its own Comment column. So two CSV files can have a different number of columns. Step 5 shows how each merge route handles this.</p>
+<p>Repeat the export for each batch. Save all CSV files in one folder. Put the batch number in each file name, such as batch-1.csv.</p>
+<p>Atlassian advises against uploading exported CSV files to apps like Microsoft Excel, because a file may execute macros. Atlassian calls these macros a possible security risk. Step 4 and both merge routes in step 5 bring the CSV files into Excel.</p>
+<h2>Step 4: check the row count of each CSV file</h2>
+<p>Count the data rows in each CSV file, without the header row. In Excel, row 1 is the header, so the count is the last row number minus 1.</p>
+<p>Each CSV file must have the same count as its batch query. Add the counts of all CSV files. The sum must equal the total from step 1.</p>
+<p>A different sum means that your batches miss or repeat work items. Check that each date boundary uses &lt; in one batch and &gt;= in the next. Also look for work items that people created during the export. Correct the batch query. Then export that batch again.</p>
+<h2>Step 5: merge the CSV files into one Excel workbook</h2>
+<p>You can merge the CSV files in two ways. Both put the merged rows on one worksheet. An Excel worksheet holds at most 1,048,576 rows. The header uses one row, so one worksheet holds at most 1,048,575 work items.</p>
+<p>Route 1 is to copy the rows. Open the first CSV file in Excel. Save it as an Excel workbook (.xlsx). Then open each other CSV file. Check that its column headers match the headers in the workbook. If they differ, use route 2. Copy the data rows without the header row. Paste them below the last row of the workbook.</p>
+<p>Route 1 needs no setup. You must repeat all the copying after each new export.</p>
+<p>Route 2 uses Power Query, the Get &amp; Transform feature in Excel. Power Query imports data from files. You can shape the data before Excel loads it. The menu paths below are for Excel for Windows. Excel 2016 and Excel 2019 for Mac do not support Power Query.</p>
 <ol>
-<li>Row count. Write down the count of the full JQL query. Count the data rows in the merged file. Do not count header rows. The two numbers must match.</li>
-<li>Duplicate keys. Sort the file by work item key. Look for a key that occurs two times. Overlapping date ranges put a work item in two batches.</li>
-<li>Column order. The header row of each batch file must have the same column order. The current fields option exports only the visible fields. Keep the same visible fields for every batch.</li>
-<li>Custom fields. Each custom field needs a column in every batch file. With the all fields option, Jira writes each comment into its own Comment column. Compare the Comment columns of each batch file.</li>
-<li>Long cells. An Excel cell holds a maximum of 32,767 characters. Find the longest values, such as descriptions. Check that a value near the limit is complete.</li>
+<li>On the Data tab, in the Get &amp; Transform Data group, select From Text/CSV.</li>
+<li>Select the first CSV file, then select Import.</li>
+<li>Jira CSV files use the UTF-8 text encoding. UTF-8 means Unicode Transformation Format, 8-bit. In the preview, set File Origin to 65001: Unicode (UTF-8).</li>
+<li>Select Load, then Load To. In the Import Data dialog box, select Only Create Connection, then select OK. Excel keeps the CSV file as a query and adds no worksheet.</li>
+<li>Repeat steps 1 to 4 for each other CSV file. Each CSV file becomes one query.</li>
+<li>On the Data tab, select Get Data, then Launch Power Query Editor.</li>
+<li>In the list of queries on the left, select the query of the first CSV file.</li>
+<li>On the Home tab, in the Combine group, select the arrow next to Append queries. Then select Append queries as new.</li>
+<li>If you have two CSV files, keep Two tables. The first query is the Primary table. Set Table to append to the second query. Then select OK.</li>
+<li>If you have three or more CSV files, select Three or more tables. The first query is already in Tables to append. In Available table(s), select each other query, then select Add. Check that each query appears once in Tables to append. Then select OK.</li>
+<li>Select Home, then Close &amp; Load, then Close &amp; Load. Excel loads the merged rows to a new worksheet.</li>
+<li>Save the Excel workbook.</li>
 </ol>
-<h2>One export instead of many</h2>
-<p>SheetRelay exports Jira Cloud work item fields to an <code>.xlsx</code> workbook or a CSV file. The tested limit is 25,000 work items and 30 columns. Pause stops the export after the current request. Resume continues from the last completed batch. A network drop pauses the export. A checkpoint expires after 24 hours. Closing the tab clears the export. <a href="../../index.html">SheetRelay for Jira</a> keeps one export running instead of many batch exports.</p>
-<h2>When to split the query anyway</h2>
-<p>Above 25,000 work items, use the split method above. A larger query stops with a message in SheetRelay.</p>
-<p>Also reduce the field list when it holds more than 30 columns. That is the tested column limit. Atlassian notes that an export of all fields can be much slower. It can also give a large file that is difficult to manage.</p>
+<p>Power Query matches columns by their header names. If a CSV file lacks a column, its rows show null (an empty value) in that column. Use the same fields in every batch to prevent this.</p>
+<p>Route 2 takes more steps the first time. Each batch keeps its own CSV file as a source. To update the workbook, replace a CSV file with a new export of the same name. Then select Data, then Refresh All. Excel then shows the most recent data.</p>
+<h2>Character encoding in Excel</h2>
+<p>Jira writes its CSV files in UTF-8. Older versions of Excel can read such a file in a different encoding. Some characters then look wrong, or content is missing.</p>
+<p>BOM means byte order mark. A BOM at the start of a UTF-8 file marks the file as UTF-8. In route 1, Excel opens a UTF-8 CSV file correctly if the file has a BOM. If route 1 shows wrong characters, import that CSV file with From Text/CSV, as in route 2.</p>
+<p>In route 2, Power Query detects UTF-8 only in a file that starts with a BOM. So step 3 of route 2 sets File Origin to 65001, the Power Query code page for UTF-8.</p>
+<h2>Do not mix the pager/start method with these batches</h2>
+<p>Atlassian also documents an older batch method. It adds the pager/start parameter to the export web address. That method exports at most 1,000 work items per batch. Since March 2026, Atlassian lists the method as deprecated. Atlassian now refers users to the split by JQL query in step 2.</p>
+<p>If you mix pager/start batches with Jira interface exports, the result can have duplicate or missing work items.</p>
+<h2>Large exports with SheetRelay for Jira</h2>
+<p>SheetRelay for Jira is a VerstLabs app. It exports Jira Cloud work items from inside Jira to an Excel workbook or a CSV file. It keeps values that start with =, +, - or @ as text, so they cannot run as formulas.</p>
 <h2>Sources</h2>
 <ul>
 <li><a href="https://support.atlassian.com/jira/kb/export-over-10-000-work-items-in-jira-cloud/">Export over 10,000 work items in Jira Cloud</a></li>
 <li><a href="https://support.atlassian.com/jira-software-cloud/docs/export-search-results/">Export search results</a></li>
 <li><a href="https://support.atlassian.com/jira/kb/how-to-export-issues-from-jira-cloud-in-csv-format/">Export issues from Jira cloud in CSV format</a></li>
-<li><a href="https://support.atlassian.com/jira-software-cloud/docs/use-advanced-search-with-jira-query-language-jql/">Use advanced search with Jira Query Language (JQL)</a></li>
 <li><a href="https://support.microsoft.com/en-us/office/excel-specifications-and-limits-1672b34d-7043-467e-8e27-269d656771c3">Excel specifications and limits</a></li>
-<li><a href="../../docs/index.html">SheetRelay export documentation</a></li>
-</ul></main>
-<footer>SheetRelay for Jira · <a href="../../../support/index.html">Contact support</a></footer></body></html>
+<li><a href="https://support.microsoft.com/en-us/excel/opening-csv-utf-8-files-correctly-in-excel">Opening CSV UTF-8 files correctly in Excel</a></li>
+<li><a href="https://learn.microsoft.com/en-us/power-query/append-queries">Append queries</a></li>
+</ul>
+<p><a href="../../index.html">SheetRelay for Jira</a> writes one typed column per selected field for large exports.</p></main>
+<footer>SheetRelay for Jira &middot; <a href="../../../support/index.html">Contact support</a></footer></body></html>
