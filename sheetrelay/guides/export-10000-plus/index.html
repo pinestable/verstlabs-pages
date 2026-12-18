@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Export more than 10,000 Jira issues to Excel | VerstLabs</title><meta name="description" content="Jira Cloud exports up to 10,000 work items to one CSV file. Split a larger query by created date, merge the files, then check the merged file."><link rel="stylesheet" href="../../../site.css">
+<link rel="canonical" href="https://verstlabs.com/sheetrelay/guides/export-10000-plus/">
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79955feb35424fb2976028b83cd02cd1"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body><header>VerstLabs<nav aria-label="Main"><a href="../../../index.html">Home</a> <a href="../../index.html">SheetRelay</a> <a href="../../../docs/index.html">Docs</a> <a href="../../../support/index.html">Support</a> <a href="../../../privacy/index.html">Privacy</a> <a href="../../../security/index.html">Security</a> <a href="../../../terms/index.html">Terms</a></nav></header>
+<main><h1>Export more than 10,000 Jira issues to Excel</h1>
+<h2>The 10,000 work item limit</h2>
+<p>The Jira Cloud issue navigator writes at most 10,000 work items into one CSV export. A query that returns more work items needs a different method.</p>
+<h2>Split the query and merge the files</h2>
+<p>Atlassian describes this method in its knowledge base. JQL means Jira Query Language. Write the search in JQL.</p>
+<p>Split the query into batches on the created date. Each batch must return fewer than 10,000 work items. The created date does not change after Jira creates the work item.</p>
+<pre><code>project = EXAMPLE AND created &gt;= "2024-01-01" AND created &lt; "2024-07-01"
+project = EXAMPLE AND created &gt;= "2024-07-01" AND created &lt; "2025-01-01"
+</code></pre>
+<p>Use <code>&gt;=</code> for the start date and <code>&lt;</code> for the end date. Then the date ranges do not overlap. Each work item is in only one batch.</p>
+<p>If a batch count is 10,000 or more, make that date range smaller.</p>
+<p>Export each batch with the standard CSV export in the issue navigator. Then merge the files into one file.</p>
+<h2>Check the merged file</h2>
+<p>Do these five checks on the merged file.</p>
+<ol>
+<li>Row count. Write down the count of the full JQL query. Count the data rows in the merged file. Do not count header rows. The two numbers must match.</li>
+<li>Duplicate keys. Sort the file by work item key. Look for a key that occurs two times. Overlapping date ranges put a work item in two batches.</li>
+<li>Column order. The header row of each batch file must have the same column order. The current fields option exports only the visible fields. Keep the same visible fields for every batch.</li>
+<li>Custom fields. Each custom field needs a column in every batch file. With the all fields option, Jira writes each comment into its own Comment column. Compare the Comment columns of each batch file.</li>
+<li>Long cells. An Excel cell holds a maximum of 32,767 characters. Find the longest values, such as descriptions. Check that a value near the limit is complete.</li>
+</ol>
+<h2>One export instead of many</h2>
+<p>SheetRelay exports Jira Cloud work item fields to an <code>.xlsx</code> workbook or a CSV file. The tested limit is 25,000 work items and 30 columns. Pause stops the export after the current request. Resume continues from the last completed batch. A network drop pauses the export. A checkpoint expires after 24 hours. Closing the tab clears the export. <a href="../../index.html">SheetRelay for Jira</a> keeps one export running instead of many batch exports.</p>
+<h2>When to split the query anyway</h2>
+<p>Above 25,000 work items, use the split method above. A larger query stops with a message in SheetRelay.</p>
+<p>Also reduce the field list when it holds more than 30 columns. That is the tested column limit. Atlassian notes that an export of all fields can be much slower. It can also give a large file that is difficult to manage.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://support.atlassian.com/jira/kb/export-over-10-000-work-items-in-jira-cloud/">Export over 10,000 work items in Jira Cloud</a></li>
+<li><a href="https://support.atlassian.com/jira-software-cloud/docs/export-search-results/">Export search results</a></li>
+<li><a href="https://support.atlassian.com/jira/kb/how-to-export-issues-from-jira-cloud-in-csv-format/">Export issues from Jira cloud in CSV format</a></li>
+<li><a href="https://support.atlassian.com/jira-software-cloud/docs/use-advanced-search-with-jira-query-language-jql/">Use advanced search with Jira Query Language (JQL)</a></li>
+<li><a href="https://support.microsoft.com/en-us/office/excel-specifications-and-limits-1672b34d-7043-467e-8e27-269d656771c3">Excel specifications and limits</a></li>
+<li><a href="../../docs/index.html">SheetRelay export documentation</a></li>
+</ul></main>
+<footer>SheetRelay for Jira · <a href="../../../support/index.html">Contact support</a></footer></body></html>
