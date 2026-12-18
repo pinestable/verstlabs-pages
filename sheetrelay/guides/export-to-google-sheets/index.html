@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Export Jira issues to Google Sheets with custom fields and dates | VerstLabs</title><meta name="description" content="Three ways to export Jira issues to Google Sheets. Keep each custom field as a column, split big searches with JQL, and fix CSV dates that arrive as text."><link rel="stylesheet" href="../../../site.css">
+<link rel="canonical" href="https://verstlabs.com/sheetrelay/guides/export-to-google-sheets/">
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79955feb35424fb2976028b83cd02cd1"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body><header>VerstLabs<nav aria-label="Main"><a href="../../../index.html">Home</a> <a href="../../index.html">SheetRelay</a> <a href="../../../docs/index.html">Docs</a> <a href="../../../support/index.html">Support</a> <a href="../../../privacy/index.html">Privacy</a> <a href="../../../security/index.html">Security</a> <a href="../../../terms/index.html">Terms</a></nav></header>
+<main><h1>Export Jira issues to Google Sheets with custom fields and dates</h1>
+<p>Jira Cloud can send search results to Google Sheets. This guide gives three routes. It also shows how to keep custom fields and dates usable in the sheet.</p>
+<p>Atlassian now calls Jira issues "work items". This guide uses the term work items from here on.</p>
+<p>CSV means comma-separated values. JQL means Jira Query Language. You use JQL to find work items in the Issue Navigator.</p>
+<h2>Pick a route</h2>
+<ul>
+<li>Route 1 sends the search results from the Issue Navigator straight to Google Sheets.</li>
+<li>Route 2 exports a CSV file from Jira. Then you import the file into Google Sheets. Use it when you need to keep the file.</li>
+<li>Route 3 splits a large search into smaller JQL queries. Use it when the search finds more than 10,000 work items.</li>
+</ul>
+<h2>Route 1: export straight to Google Sheets</h2>
+<ol>
+<li>Open the Issue Navigator in Jira Cloud.</li>
+<li>Run the search that finds the work items you need.</li>
+<li>Select the More actions menu. The menu shows as three dots.</li>
+<li>Select Export to see the export options.</li>
+<li>Select Google Sheets.</li>
+<li>Your site may not show Google Sheets in the Export list. In that case, open the Apps menu in the Issue Navigator. Select the Google Sheets option there.</li>
+<li>Open the new spreadsheet. Check the date columns. If a date column looks wrong, use the date fixes below.</li>
+<li>Check the custom field columns. If a field is missing, select it before the export, as Route 2 shows.</li>
+</ol>
+<p>The Export list also gives CSV, Microsoft Word, Microsoft Excel, XML and form data.</p>
+<p>Source: <a href="https://support.atlassian.com/jira-software-cloud/docs/export-search-results/">Atlassian Support, Export search results</a>.</p>
+<h2>Route 2: export a CSV file, then import it</h2>
+<ol>
+<li>Run the search in the Issue Navigator.</li>
+<li>Select the fields that you need. Each selected field appears as a column in the file. Select custom fields here, before the export.</li>
+<li>Select More actions (three dots), then Export, then a CSV option.</li>
+<li>Jira runs the export as an asynchronous job. Wait for the job to finish. Then save the CSV file.</li>
+<li>Open Google Sheets. Import the CSV file into a new spreadsheet.</li>
+<li>Check the date columns. The CSV file writes each date as text. Google Sheets keeps that text as text when the Jira format does not match the sheet locale. Use the date fixes below.</li>
+<li>Check the custom field columns. Read the section on custom fields below.</li>
+</ol>
+<p>In Jira Cloud, one CSV export from the Issue Navigator holds up to 10,000 work items. For a larger search, use Route 3.</p>
+<p>Source: <a href="https://support.atlassian.com/jira/kb/export-over-10-000-work-items-in-jira-cloud/">Atlassian Support, Export over 10,000 work items in Jira Cloud</a>.</p>
+<h2>Route 3: split a large search with JQL</h2>
+<ol>
+<li>Run the full search in the Issue Navigator. Write down the number of work items in the result.</li>
+<li>If the number is more than 10,000, split the search into parts. Each part must find 10,000 work items or fewer.</li>
+<li>For each part, add one condition to the JQL query. For example, limit each part to one project or one range of created dates.</li>
+<li>Make sure that each work item is in one part only. Date ranges must not overlap. They must not leave gaps.</li>
+<li>Select the same fields for each part. Then the columns line up in every file.</li>
+<li>Export each part with Route 2. You get one CSV file for each part.</li>
+<li>Import the files into one spreadsheet. Delete the header row from the second file and from each later file. The sheet then keeps one header row.</li>
+<li>Add the row counts of all parts. Do not count the header row. The total must match the number from step 1. A different total shows missing or duplicate work items.</li>
+</ol>
+<p>Atlassian is deprecating a legacy workaround that exported more than 10,000 work items. Use JQL parts instead.</p>
+<p>Source: <a href="https://support.atlassian.com/jira/kb/export-over-10-000-work-items-in-jira-cloud/">Atlassian Support, Export over 10,000 work items in Jira Cloud</a>.</p>
+<h2>Check the size of the spreadsheet</h2>
+<p>A spreadsheet that you create in or convert to Google Sheets holds up to 20 million cells or 100 MB.</p>
+<p>Each column uses one cell in each row. A wide export with many custom fields uses many cells. Before a large import, multiply the number of rows by the number of columns. Compare the result with 20 million.</p>
+<p>If the result is too high, select fewer fields. You can also put the parts from Route 3 in more than one spreadsheet.</p>
+<p>Source: <a href="https://support.google.com/drive/answer/37603">Google Drive Help, file limits in Google Drive</a>.</p>
+<h2>Keep dates usable</h2>
+<p>A CSV export writes each date in the date format of your Jira site. In the file, the date is text. Google Sheets keeps text as text when the format does not match the sheet locale. A text cell does not act as a date in a formula or in a date sort.</p>
+<p>Use one of these two fixes. For more detail, read <a href="../jira-csv-dates/index.html">the guide to time zones and dates in Jira CSV files</a>.</p>
+<h3>Fix 1: add a DATEVALUE helper column</h3>
+<ol>
+<li>Insert an empty column next to the date column.</li>
+<li>In the first data row of the new column, enter <code>=DATEVALUE(C2)</code>. Here, C2 is the cell with the date text.</li>
+<li>Copy the formula down to the last row.</li>
+<li>Select the new column. Select Format, then Number, then Date.</li>
+<li>Compare a few rows with the same work items in Jira. DATEVALUE keeps only the date, so a field such as Created loses its time. DATEVALUE also needs the text to match the sheet locale. If a cell shows an error, use Fix 2 on that column.</li>
+</ol>
+<h3>Fix 2: split the text, then build the date</h3>
+<ol>
+<li>Copy the date column to an empty area of the sheet. Work on the copy, so the original text stays as it is.</li>
+<li>Select the copied column. Select Data, then Split text to columns.</li>
+<li>Select the character between the parts of the date. For example, select the slash or the dash.</li>
+<li>Test the formula on the first row before you copy it down. DATE needs numbers for the month and a year of four digits.</li>
+<li>You now have separate day, month and year columns. Check which column holds the day and which holds the month. The order follows the date format of your Jira site.</li>
+<li>In an empty column, enter <code>=DATE(year_cell, month_cell, day_cell)</code>. Use the three cells of the first data row in place of the names.</li>
+<li>Copy the formula down to the last row.</li>
+<li>Select the new column. Select Format, then Number, then Date.</li>
+</ol>
+<p>Some date fields also hold a time. For those, split on the space first, then split the date part on its separator.</p>
+<h2>Keep custom fields</h2>
+<p>Each field that you select appears as a column. This is true for standard fields and for custom fields.</p>
+<p>A multi-value field can repeat its header across several columns. Labels and Components are examples. Each of these columns holds values of the same field.</p>
+<p>Keep all the columns with a repeated header. If you delete one, you lose values of that field.</p>
+<p>Select the custom fields before you export. Select only the fields that you need. Fewer columns use fewer cells in the spreadsheet.</p>
+<p>For more detail on field selection, read <a href="../custom-fields-export/index.html">the guide to custom fields in Jira exports</a>.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://support.atlassian.com/jira/kb/export-over-10-000-work-items-in-jira-cloud/">Export over 10,000 work items in Jira Cloud</a></li>
+<li><a href="https://support.atlassian.com/jira-software-cloud/docs/export-search-results/">Export search results</a></li>
+<li><a href="https://support.google.com/drive/answer/37603">Google Drive Help: file limits in Google Drive</a></li>
+</ul></main>
+<footer>SheetRelay for Jira · <a href="../../../support/index.html">Contact support</a></footer></body></html>
