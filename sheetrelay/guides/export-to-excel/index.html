@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>How to export Jira issues to Excel: 4 routes compared | VerstLabs</title><meta name="description" content="Four ways to get Jira Cloud work items into Excel: one CSV export, split batches, chosen fields or typed columns. Then check the file before you send it."><link rel="stylesheet" href="../../../site.css">
+<link rel="canonical" href="https://verstlabs.com/sheetrelay/guides/export-to-excel/">
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79955feb35424fb2976028b83cd02cd1"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body><header>VerstLabs<nav aria-label="Main"><a href="../../../index.html">Home</a> <a href="../../index.html">SheetRelay</a> <a href="../../../docs/index.html">Docs</a> <a href="../../../support/index.html">Support</a> <a href="../../../privacy/index.html">Privacy</a> <a href="../../../security/index.html">Security</a> <a href="../../../terms/index.html">Terms</a></nav></header>
+<main><h1>How to export Jira issues to Excel: 4 routes compared</h1>
+<p>A Jira search returns work items, the current Atlassian term for Jira issues. Four routes get them into Excel. The right route depends on the size of the result and on the column types.</p>
+<h2>Route 1: export from the Issue Navigator and open the file</h2>
+<p>CSV means comma-separated values. The Issue Navigator in Jira Cloud shows the work items that match your search. Select Filters, then View all work items to open it. Select More actions, then Export, then a CSV option.</p>
+<p>Export Excel CSV (all fields) puts every field in the file. Export Excel CSV (current fields) exports only the fields that are visible in your view.</p>
+<p>One CSV export holds up to 10,000 work items. Jira builds the file in the background. A notification then gives you a download link. Download the file. In Excel, select Data, then From Text/CSV. Set File Origin to 65001: Unicode (UTF-8), then select Load.</p>
+<p>Atlassian recommends that you do not upload the CSV file to Excel, because the file may execute macros. Instead, Atlassian suggests the Open in Microsoft Excel icon above the search results. The <a href="../jira-export-limit/index.html">Jira export limit guide</a> covers the limit and each CSV option.</p>
+<h2>Route 2: split a large result and merge the files</h2>
+<p>A result above 10,000 work items needs more than one export. JQL means Jira Query Language. You use JQL in the advanced search. Select JQL next to the search icon to switch from basic search.</p>
+<p>Split your JQL query into batches. Each batch must return fewer than 10,000 work items. Atlassian names the created date as a predictable field for a split. It does not change after Jira creates the work item. Use created &lt; "2026-01-01" in one batch. Use created &gt;= "2026-01-01" in the next batch.</p>
+<p>Each work item must be in exactly one batch. Export each batch to its own CSV file. Then merge the CSV files on one worksheet.</p>
+<p>Copy the data rows without the header row into one workbook. Or use Power Query, the Get &amp; Transform feature in Excel. Import each CSV file with Data, then From Text/CSV, and select Transform Data. In the Power Query Editor, select Home, then Append queries.</p>
+<p>One Excel worksheet holds at most 1,048,576 rows, including the header row. Add the data row counts of all CSV files, without the header rows. The sum must equal the count of your original query. The <a href="../export-10000-plus/index.html">split and merge guide</a> gives JQL examples and both merge routes.</p>
+<h2>Route 3: choose the fields before you export</h2>
+<p>Sometimes custom fields are missing from a CSV file. The export option that you select controls which fields go into it.</p>
+<p>Run your JQL query. Switch the results to the list view. Add each missing custom field as a column. Then select Export Excel CSV (current fields).</p>
+<p>Atlassian says that the all fields option can take much longer. To make the export faster, show only the fields that you need.</p>
+<p>Each custom field has an internal identifier (ID), such as customfield_10026. The <a href="../custom-fields-export/index.html">custom fields export guide</a> shows three methods to find the ID.</p>
+<h2>Route 4: write typed columns with an app</h2>
+<p>When Excel opens a CSV file, it applies its default data format settings to each column. A date can then arrive as text. A typed column holds real dates or real numbers, so a date cell sorts and filters as a date. A Jira app can write such columns straight into an Excel workbook. Open the app inside Jira. Enter your JQL query. Choose the fields. Run the export and save the workbook. SheetRelay for Jira, a VerstLabs app, writes these columns for the fields that you choose. Values that start with =, +, - or @ stay text, so they cannot run as formulas.</p>
+<h2>Check the file before you send it</h2>
+<p>Dates can shift in a CSV export. The export uses the time zone in the Atlassian account settings of the person who exports. It does not use the time zone setting of the Jira site. So two people can export the same work item and see different dates and times.</p>
+<p>For text dates, the DATEVALUE function returns a serial number that Excel recognizes as a date. Enter the formula =DATEVALUE(A2) in a new column. Copy the formula down the column. Apply a date format to those cells. The <a href="../jira-csv-dates/index.html">date shift guide</a> covers the time zone and the DATEVALUE steps.</p>
+<p>Before you send the file, do five checks. First, count the data rows without the header row. That count must match the count that Jira shows for your JQL query.</p>
+<p>Second, sort each date column from oldest to newest. If the order is wrong, the column holds text. Third, search for cells that start with =, +, - or @. Excel may read such a cell as a formula.</p>
+<p>Fourth, an Excel cell holds at most 32,767 characters. Check long text fields, such as the description. Fifth, check accented and non-Latin characters.</p>
+<p>Jira writes the CSV file in UTF-8. Older versions of Excel can read the file in a different encoding. Some characters then look wrong. The <a href="../pre-send-check/index.html">pre-send check guide</a> explains each check.</p>
+<h2>Which route fits</h2>
+<ul>
+<li>Route 1 fits a result of up to 10,000 work items, with the visible fields or all fields.</li>
+<li>Route 2 fits a result above 10,000 work items. Split the query by created date. Then merge the CSV files.</li>
+<li>Route 3 fits when custom fields are missing, or when the file has columns that you do not need.</li>
+<li>Route 4 fits when the reader needs dates and numbers in Excel without a text conversion step.</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://support.atlassian.com/jira/kb/export-over-10-000-work-items-in-jira-cloud/">Export over 10,000 work items in Jira Cloud</a></li>
+<li><a href="https://support.atlassian.com/jira-software-cloud/docs/export-search-results/">Export search results</a></li>
+<li><a href="https://support.atlassian.com/jira/kb/how-to-export-issues-from-jira-cloud-in-csv-format/">Export issues from Jira cloud in CSV format</a></li>
+<li><a href="https://support.atlassian.com/jira-software-cloud/docs/use-advanced-search-with-jira-query-language-jql/">Use advanced search with Jira Query Language (JQL)</a></li>
+<li><a href="https://support.atlassian.com/jira-software-cloud/docs/what-is-advanced-search-in-jira-cloud/">What is advanced search in Jira Cloud</a></li>
+<li><a href="https://support.microsoft.com/en-us/excel/excel-specifications-and-limits">Excel specifications and limits</a></li>
+<li><a href="https://support.microsoft.com/en-us/excel/functions/datevalue-function">DATEVALUE function</a></li>
+<li><a href="https://support.microsoft.com/en-us/excel/get-started/import-or-export-text-txt-or-csv-files">Import or export text (.txt or .csv) files</a></li>
+<li><a href="https://support.microsoft.com/en-us/excel/about-power-query-in-excel">About Power Query in Excel</a></li>
+<li><a href="https://learn.microsoft.com/en-us/power-query/append-queries">Append queries</a></li>
+<li><a href="https://support.atlassian.com/jira/kb/jira-csv-export-discrepancy-in-the-date-and-time-when-exporting-issues-with-csv-export/">Jira CSV export: discrepancy in the date and time when exporting issues with CSV export</a></li>
+<li><a href="https://confluence.atlassian.com/jirakb/how-to-find-any-custom-field-s-ids-744522503.html">Get custom field IDs for Jira and Jira Service Management</a></li>
+<li><a href="https://community.owasp.org/attacks/CSV_Injection">CSV Injection</a></li>
+</ul>
+<p><a href="../../index.html">SheetRelay for Jira</a> writes one typed column per selected field for large exports.</p></main>
+<footer>SheetRelay for Jira &middot; <a href="../../../support/index.html">Contact support</a></footer></body></html>
